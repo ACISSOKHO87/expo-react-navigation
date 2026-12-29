@@ -76,3 +76,7 @@ The @react-navigation/elements library provides components designed to work with
 ```
 npm install @react-navigation/elements
 ```
+
+## Using Link or Butoon components
+
+The simplest way to navigate is using the Link component from @react-navigation/native or the Button component from @react-navigation/elements
