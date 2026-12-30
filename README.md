@@ -80,3 +80,22 @@ npm install @react-navigation/elements
 ## Using Link or Butoon components
 
 The simplest way to navigate is using the Link component from @react-navigation/native or the Button component from @react-navigation/elements
+
+## Passing parameters to routers
+
+Pass params as the second argument to navigation methods:
+`navigation.navigate('RouteName', { /* params go here */ })`
+
+Read params from `route.params` inside the screen component.
+
+Params should contain the minimal information required to show a screen:
+
+- Data to identify what to display (e.g. user id, item id)
+- Screen-specific state (e.g. sort order, filters, page numbers)
+
+Good examples of params:
+
+- IDs: `navigation.navigate('Profile', { userId: 'jane' })`
+- Sorting/filtering: `navigation.navigate('Feeds', { sortBy: 'latest' })`
+- Pagination: `navigation.navigate('Chat', { beforeTime: 1603897152675 })`
+- Input data: `navigation.navigate('ComposeTweet', { title: 'Hello world!' })`

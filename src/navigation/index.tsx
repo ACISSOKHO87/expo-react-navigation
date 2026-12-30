@@ -7,6 +7,7 @@ import {
 import { HomeScreen } from "./screens/Home";
 import { DetailsScreen } from "./screens/Details";
 import { NotFound } from "./screens/NotFound";
+import { CreatePostScreen } from "./screens/CreatePost";
 
 const RootStack = createNativeStackNavigator({
     initialRouteName: "Home",
@@ -19,8 +20,12 @@ const RootStack = createNativeStackNavigator({
         Home: {
             screen: HomeScreen,
             title: "Overview",
+            options: {
+                headerLeft: () => <></>,
+            },
         },
         Details: DetailsScreen,
+        CreatePost: CreatePostScreen,
     },
 });
 
