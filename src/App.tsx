@@ -5,7 +5,7 @@ import { createURL } from "expo-linking";
 import * as SplashScreen from "expo-splash-screen";
 import { useColorScheme } from "react-native";
 import { Navigation } from "./navigation";
-
+import { StatusBar } from "react-native";
 import * as React from "react";
 
 type DataContextProps = {
@@ -35,6 +35,7 @@ export function App() {
     const [user, setUser] = React.useState<string>("Abdoulaye CISSOKHO");
     return (
         <ExtraDataContext value={{ user }}>
+            <StatusBar barStyle="auto" />
             <Navigation
                 theme={theme}
                 linking={linking}

@@ -8,13 +8,27 @@ import { HomeScreen } from "./screens/Home";
 import { DetailsScreen } from "./screens/Details";
 import { NotFound } from "./screens/NotFound";
 import { CreatePostScreen } from "./screens/CreatePost";
+import { ProfileScreen } from "./screens/Profile";
+import { Image } from "react-native";
 
+function LogoTitle() {
+    return (
+        <Image
+            style={{ width: 50, height: 50 }}
+            source={require("../assets/newspaper.png")}
+        />
+    );
+}
 const RootStack = createNativeStackNavigator({
     initialRouteName: "Home",
     screenOptions: {
         headerStyle: {
             backgroundColor: "teal",
         },
+        headerTitleStyle: {
+            color: "#fff",
+        },
+        headerTitleAlign: "center",
     },
     screens: {
         Home: {
@@ -22,7 +36,24 @@ const RootStack = createNativeStackNavigator({
             title: "Overview",
             options: {
                 headerLeft: () => <></>,
+                // title: "Home",
+                headerTitle: () => <LogoTitle />,
+                headerStyle: {
+                    backgroundColor: "#f4511e",
+                },
+                headerTintColor: "#fff",
+                headerTitleStyle: {
+                    fontWeight: "bold",
+                },
             },
+        },
+        Profile: {
+            screen: ProfileScreen,
+            options: ({ route }) => ({
+                title:
+                    (route.params as { name?: string } | undefined)?.name ??
+                    "Profile",
+            }),
         },
         Details: DetailsScreen,
         CreatePost: CreatePostScreen,

@@ -27,6 +27,13 @@ export function HomeScreen({ route }: Props) {
         <View style={styles.container}>
             <Text>Home Screen</Text>
             <Text>{data?.user}</Text>
+            <Button
+                onPress={() =>
+                    navigation.setOptions({ title: data?.user ?? "Updated!" })
+                }
+            >
+                Update the title
+            </Button>
             <Link screen="Details" params={{ itemId: "42" }}>
                 Go to Details
             </Link>
@@ -44,6 +51,15 @@ export function HomeScreen({ route }: Props) {
             >
                 Go to Details
             </Button> */}
+            <Button
+                onPress={() =>
+                    navigation.navigate("Profile", {
+                        name: "Jane",
+                    })
+                }
+            >
+                Go to Profile
+            </Button>
             <Button onPress={() => navigation.navigate("CreatePost")}>
                 Create post
             </Button>
