@@ -99,3 +99,8 @@ Good examples of params:
 - Sorting/filtering: `navigation.navigate('Feeds', { sortBy: 'latest' })`
 - Pagination: `navigation.navigate('Chat', { beforeTime: 1603897152675 })`
 - Input data: `navigation.navigate('ComposeTweet', { title: 'Hello world!' })`
+
+## Header buttons
+
+Buttons can be added to the header using `headerLeft` and `headerRight` in `options`
+To make header buttons interact with screen state, use `navigation.setOptions` inside the screen component

@@ -1,4 +1,4 @@
-import { HeaderButton, Text } from "@react-navigation/elements";
+import { Button, HeaderButton, Text } from "@react-navigation/elements";
 import { createStaticNavigation } from "@react-navigation/native";
 import {
     createNativeStackNavigator,
@@ -33,9 +33,9 @@ const RootStack = createNativeStackNavigator({
     screens: {
         Home: {
             screen: HomeScreen,
-            title: "Overview",
             options: {
                 headerLeft: () => <></>,
+                headerRight: () => <Button>Update count</Button>,
                 // title: "Home",
                 headerTitle: () => <LogoTitle />,
                 headerStyle: {

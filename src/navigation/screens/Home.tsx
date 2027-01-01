@@ -13,6 +13,7 @@ type Props = StaticScreenProps<{
 export function HomeScreen({ route }: Props) {
     const navigation = useNavigation();
     const data = React.useContext(ExtraDataContext);
+    const [count, setCount] = React.useState(0);
     const post = route.params?.post;
     // Use an effect to monitor the update to params
     React.useEffect(() => {
@@ -23,6 +24,15 @@ export function HomeScreen({ route }: Props) {
         }
     }, [post]);
 
+    React.useEffect(() => {
+        navigation.setOptions({
+            headerRight: () => (
+                <Button onPressIn={() => setCount((c) => c + 1)}>
+                    Update count
+                </Button>
+            ),
+        });
+    }, [navigation]);
     return (
         <View style={styles.container}>
             <Text>Home Screen</Text>
@@ -64,6 +74,7 @@ export function HomeScreen({ route }: Props) {
                 Create post
             </Button>
             {post && <Text style={{ margin: 10 }}>Post: {post} </Text>}
+            <Text>Count: {count}</Text>
         </View>
     );
 }
