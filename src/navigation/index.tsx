@@ -10,6 +10,9 @@ import { NotFound } from "./screens/NotFound";
 import { CreatePostScreen } from "./screens/CreatePost";
 import { ProfileScreen } from "./screens/Profile";
 import { Image } from "react-native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { FeedScreen } from "./screens/Feed";
+import { MessagesScreen } from "./screens/Messages";
 
 function LogoTitle() {
     return (
@@ -19,51 +22,110 @@ function LogoTitle() {
         />
     );
 }
-const RootStack = createNativeStackNavigator({
-    initialRouteName: "Home",
-    screenOptions: {
-        headerStyle: {
-            backgroundColor: "teal",
-        },
-        headerTitleStyle: {
-            color: "#fff",
-        },
-        headerTitleAlign: "center",
+
+const HomeStack = createNativeStackNavigator({
+    screens: {
+        Feed: FeedScreen,
+        Messages: MessagesScreen,
     },
+});
+
+const RootTabs = createBottomTabNavigator({
+    id: "MyTabs",
     screens: {
         Home: {
-            screen: HomeScreen,
+            screen: HomeStack,
             options: {
-                headerLeft: () => <></>,
-                headerRight: () => <Button>Update count</Button>,
-                // title: "Home",
-                headerTitle: () => <LogoTitle />,
-                headerStyle: {
-                    backgroundColor: "#f4511e",
-                },
-                headerTintColor: "#fff",
-                headerTitleStyle: {
-                    fontWeight: "bold",
-                },
+                headerShown: false,
             },
         },
         Profile: {
             screen: ProfileScreen,
-            options: ({ route }) => ({
-                title:
-                    (route.params as { name?: string } | undefined)?.name ??
-                    "Profile",
-            }),
+            options: {
+                headerTitleAlign: "center",
+            },
         },
-        Details: DetailsScreen,
-        CreatePost: CreatePostScreen,
     },
 });
 
-export const Navigation = createStaticNavigation(RootStack);
+export const Navigation = createStaticNavigation(RootTabs);
 
-type RootStackType = typeof RootStack;
+type RootStackType = typeof HomeStack;
 
 declare module "@react-navigation/native" {
     interface RootNavigator extends RootStackType {}
 }
+
+// const HomeTabs = createBottomTabNavigator({
+//     screens: {
+//         Feed: FeedScreen,
+//         Messages: MessagesScreen,
+//     },
+// });
+
+// const RootStack = createNativeStackNavigator({
+//     screens: {
+//         Home: {
+//             screen: HomeTabs,
+//             options: {
+//                 headerShown: false,
+//             },
+//         },
+//         Profile: {
+//             screen: ProfileScreen,
+//             options: {
+//                 presentation: "modal",
+//                 headerTitleAlign: "center",
+//             },
+//         },
+//     },
+// });
+
+// const RootStack = createNativeStackNavigator({
+//     initialRouteName: "Home",
+//     screenOptions: {
+//         headerStyle: {
+//             backgroundColor: "teal",
+//         },
+//         headerTitleStyle: {
+//             color: "#fff",
+//         },
+//         headerTitleAlign: "center",
+//     },
+//     screens: {
+//         Home: {
+//             screen: HomeScreen,
+//             options: {
+//                 headerLeft: () => <></>,
+//                 headerRight: () => <Button>Update count</Button>,
+//                 // title: "Home",
+//                 headerTitle: () => <LogoTitle />,
+//                 headerStyle: {
+//                     backgroundColor: "#f4511e",
+//                 },
+//                 headerTintColor: "#fff",
+//                 headerTitleStyle: {
+//                     fontWeight: "bold",
+//                 },
+//             },
+//         },
+//         Profile: {
+//             screen: ProfileScreen,
+//             options: ({ route }) => ({
+//                 title:
+//                     (route.params as { name?: string } | undefined)?.name ??
+//                     "Profile",
+//             }),
+//         },
+//         Details: DetailsScreen,
+//         CreatePost: CreatePostScreen,
+//     },
+// });
+
+// export const Navigation = createStaticNavigation(RootStack);
+
+// type RootStackType = typeof RootStack;
+
+// declare module "@react-navigation/native" {
+//     interface RootNavigator extends RootStackType {}
+// }

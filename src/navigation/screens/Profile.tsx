@@ -1,5 +1,9 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { StaticScreenProps } from "@react-navigation/native";
+import {
+    useNavigation,
+    type StaticScreenProps,
+} from "@react-navigation/native";
+import { Button } from "@react-navigation/elements";
 
 type Props = StaticScreenProps<{
     name: string;

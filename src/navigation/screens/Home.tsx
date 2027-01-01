@@ -44,9 +44,9 @@ export function HomeScreen({ route }: Props) {
             >
                 Update the title
             </Button>
-            <Link screen="Details" params={{ itemId: "42" }}>
+            {/* <Link screen="Details" params={{ itemId: "42" }}>
                 Go to Details
-            </Link>
+            </Link> */}
             {/* <Button screen="Details">Go to Details</Button> */}
             {/* Using the naviagation object to navigate between screens */}
             {/* <Button onPressIn={() => navigation.navigate("Details")}>
@@ -70,9 +70,9 @@ export function HomeScreen({ route }: Props) {
             >
                 Go to Profile
             </Button>
-            <Button onPress={() => navigation.navigate("CreatePost")}>
+            {/* <Button onPress={() => navigation.navigate("CreatePost")}>
                 Create post
-            </Button>
+            </Button> */}
             {post && <Text style={{ margin: 10 }}>Post: {post} </Text>}
             <Text>Count: {count}</Text>
         </View>

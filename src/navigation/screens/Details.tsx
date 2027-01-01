@@ -15,9 +15,9 @@ export function DetailsScreen({ route }: Props) {
             <Text>Détails Screen</Text>
             <Text>itemId: {itemId}</Text>
             <Button onPress={() => navigation.goBack()}>Go back</Button>
-            <Button onPressIn={() => navigation.navigate("Home", {})}>
+            {/* <Button onPressIn={() => navigation.navigate("Home", {})}>
                 Go to Home
-            </Button>
+            </Button> */}
         </View>
     );
 }
