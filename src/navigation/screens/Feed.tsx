@@ -11,9 +11,9 @@ export function FeedScreen() {
     return (
         <View style={styles.container}>
             <Text>Feed Screen</Text>
-            <Button onPressIn={() => navigation.navigate("Messages")}>
+            {/* <Button onPressIn={() => navigation.navigate("Messages")}>
                 Go to Messages
-            </Button>
+            </Button> */}
         </View>
     );
 }

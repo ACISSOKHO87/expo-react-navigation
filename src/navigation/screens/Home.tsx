@@ -61,6 +61,16 @@ export function HomeScreen({ route }: Props) {
             >
                 Go to Details
             </Button> */}
+            <Button onPress={() => navigation.navigate("More")}>
+                Go to More
+            </Button>
+            <Button
+                onPress={() =>
+                    navigation.navigate("More", { screen: "Messages" })
+                }
+            >
+                Go to Messages
+            </Button>
             <Button
                 onPress={() =>
                     navigation.navigate("Profile", {

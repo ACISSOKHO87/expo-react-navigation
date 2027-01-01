@@ -23,18 +23,18 @@ function LogoTitle() {
     );
 }
 
-const HomeStack = createNativeStackNavigator({
+const MoreTabs = createBottomTabNavigator({
     screens: {
         Feed: FeedScreen,
         Messages: MessagesScreen,
     },
 });
 
-const RootTabs = createBottomTabNavigator({
-    id: "MyTabs",
+const RootStack = createNativeStackNavigator({
     screens: {
-        Home: {
-            screen: HomeStack,
+        Home: HomeScreen,
+        More: {
+            screen: MoreTabs,
             options: {
                 headerShown: false,
             },
@@ -42,19 +42,57 @@ const RootTabs = createBottomTabNavigator({
         Profile: {
             screen: ProfileScreen,
             options: {
+                presentation: "modal",
                 headerTitleAlign: "center",
             },
         },
     },
 });
 
-export const Navigation = createStaticNavigation(RootTabs);
+export const Navigation = createStaticNavigation(RootStack);
 
-type RootStackType = typeof HomeStack;
+type RootStackType = typeof RootStack;
 
 declare module "@react-navigation/native" {
     interface RootNavigator extends RootStackType {}
 }
+
+// -------------------------------------- Nested navigators don't receive parent's events ----------------------------------
+
+// const HomeStack = createNativeStackNavigator({
+//     screens: {
+//         Feed: FeedScreen,
+//         Messages: MessagesScreen,
+//     },
+// });
+
+// const RootTabs = createBottomTabNavigator({
+//     id: "MyTabs",
+//     screens: {
+//         Home: {
+//             screen: HomeStack,
+//             options: {
+//                 headerShown: false,
+//             },
+//         },
+//         Profile: {
+//             screen: ProfileScreen,
+//             options: {
+//                 headerTitleAlign: "center",
+//             },
+//         },
+//     },
+// });
+
+// export const Navigation = createStaticNavigation(RootTabs);
+
+// type RootStackType = typeof HomeStack;
+
+// declare module "@react-navigation/native" {
+//     interface RootNavigator extends RootStackType {}
+// }
+
+// -------------------------------------------------- Nesting navigators ----------------------------------
 
 // const HomeTabs = createBottomTabNavigator({
 //     screens: {

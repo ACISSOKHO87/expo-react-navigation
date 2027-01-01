@@ -104,3 +104,76 @@ Good examples of params:
 
 Buttons can be added to the header using `headerLeft` and `headerRight` in `options`
 To make header buttons interact with screen state, use `navigation.setOptions` inside the screen component
+
+## Passing params to a screen in a nested navigator
+
+You can also pass params by specifying a params key:
+
+```
+navigation.navigate('More', {
+  screen: 'Messages',
+  params: { user: 'jane' },
+})
+```
+
+If the navigator was already rendered, navigating to another screen will push a new screen in case of stack navigator.
+
+You can follow a similar approach for deeply nested screens. Note that the second argument to navigate here is just params, so you can do something like:
+
+```
+navigation.navigate('Home', {
+  screen: 'Settings',
+  params: {
+    screen: 'Sound',
+    params: {
+      screen: 'Media',
+    },
+  },
+});
+```
+
+## Best practices when nesting
+
+Minimize nesting as much as possible. Nesting has many downsides:
+
+- Deeply nested view hierarchy can cause memory and performance issues on lower end devices
+- Nesting the same type of navigator (e.g. tabs inside tabs, drawer inside drawer etc.) leads to a confusing UX
+- With excessive nesting, code becomes difficult to follow when navigating to nested screens, configuring deep links etc.
+
+Think of nesting as a way to achieve the UI you want, not a way to organize your code. To group screens for organization, use the Group component for dynamic configuration or groups property for static configuration.
+
+```
+const MyStack = createNativeStackNavigator({
+  screens: {
+    // Common screens
+  },
+  groups: {
+    // Common modal screens
+    Modal: {
+      screenOptions: {
+        presentation: 'modal',
+      },
+      screens: {
+        Help,
+        Invite,
+      },
+    },
+    // Screens for logged in users
+    User: {
+      if: useIsLoggedIn,
+      screens: {
+        Home,
+        Profile,
+      },
+    },
+    // Auth screens
+    Guest: {
+      if: useIsGuest,
+      screens: {
+        SignIn,
+        SignUp,
+      },
+    },
+  },
+});
+```
