@@ -13,6 +13,7 @@ import { Image } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { FeedScreen } from "./screens/Feed";
 import { MessagesScreen } from "./screens/Messages";
+import { SettingsScreen } from "./screens/Settings";
 
 function LogoTitle() {
     return (
@@ -23,30 +24,41 @@ function LogoTitle() {
     );
 }
 
-const MoreTabs = createBottomTabNavigator({
+const HomeTabs = createBottomTabNavigator({
     screens: {
-        Feed: FeedScreen,
-        Messages: MessagesScreen,
+        Home: HomeScreen,
+        Details: DetailsScreen,
+        Profile: ProfileScreen,
+    },
+});
+
+const SettingsStack = createNativeStackNavigator({
+    screens: {
+        Settings: SettingsScreen,
+        Profile: ProfileScreen,
     },
 });
 
 const RootStack = createNativeStackNavigator({
+    screenOptions: {
+        headerShown: false,
+    },
     screens: {
         Home: HomeScreen,
-        More: {
-            screen: MoreTabs,
-            options: {
-                headerShown: false,
-            },
-        },
-        Profile: {
-            screen: ProfileScreen,
-            options: {
-                presentation: "modal",
-                headerTitleAlign: "center",
-            },
-        },
+        Details: DetailsScreen,
+        Profile: ProfileScreen,
     },
+    // screens: {
+    //     HomeStack: {
+    //         screen: HomeTabs,
+    //         // options: { tabBarLabel: "Home" },
+    //     },
+
+    //     // SettingsStack: {
+    //     //     screen: SettingsStack,
+    //     //     options: { tabBarLabel: "Settings" },
+    //     // },
+    // },
 });
 
 export const Navigation = createStaticNavigation(RootStack);

@@ -33,6 +33,22 @@ export function HomeScreen({ route }: Props) {
             ),
         });
     }, [navigation]);
+
+    React.useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            console.log("HomeScreen focused");
+        });
+
+        return unsubscribe;
+    }, [navigation]);
+
+    React.useEffect(() => {
+        const unsubscribe = navigation.addListener("blur", () => {
+            console.log("HomeScreen blurred");
+        });
+
+        return unsubscribe;
+    }, [navigation]);
     return (
         <View style={styles.container}>
             <Text>Home Screen</Text>
@@ -49,9 +65,13 @@ export function HomeScreen({ route }: Props) {
             </Link> */}
             {/* <Button screen="Details">Go to Details</Button> */}
             {/* Using the naviagation object to navigate between screens */}
-            {/* <Button onPressIn={() => navigation.navigate("Details")}>
+            <Button onPressIn={() => navigation.navigate("Details")}>
                 Go to Details
-            </Button> */}
+            </Button>
+            <Button onPressIn={() => navigation.navigate("Profile")}>
+                Go to Profile
+            </Button>
+
             {/* <Button
                 onPress={() =>
                     navigation.navigate("Details", {
@@ -61,7 +81,7 @@ export function HomeScreen({ route }: Props) {
             >
                 Go to Details
             </Button> */}
-            <Button onPress={() => navigation.navigate("More")}>
+            {/* <Button onPress={() => navigation.navigate("More")}>
                 Go to More
             </Button>
             <Button
@@ -71,15 +91,9 @@ export function HomeScreen({ route }: Props) {
             >
                 Go to Messages
             </Button>
-            <Button
-                onPress={() =>
-                    navigation.navigate("Profile", {
-                        name: "Jane",
-                    })
-                }
-            >
+            <Button onPress={() => navigation.navigate("Profile")}>
                 Go to Profile
-            </Button>
+            </Button> */}
             {/* <Button onPress={() => navigation.navigate("CreatePost")}>
                 Create post
             </Button> */}

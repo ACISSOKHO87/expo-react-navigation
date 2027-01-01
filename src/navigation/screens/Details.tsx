@@ -3,18 +3,18 @@ import { useNavigation } from "@react-navigation/native";
 import { StyleSheet, View, Text } from "react-native";
 import type { StaticScreenProps } from "@react-navigation/native";
 
-type Props = StaticScreenProps<{
-    itemId: string;
-}>;
+// type Props = StaticScreenProps<{
+//     itemId: string;
+// }>;
 
-export function DetailsScreen({ route }: Props) {
+export function DetailsScreen() {
     const navigation = useNavigation();
-    const { itemId } = route.params;
     return (
         <View style={styles.container}>
             <Text>Détails Screen</Text>
-            <Text>itemId: {itemId}</Text>
-            <Button onPress={() => navigation.goBack()}>Go back</Button>
+            <Button onPress={() => navigation.navigate("Details")}>
+                Go to Details... again
+            </Button>
             {/* <Button onPressIn={() => navigation.navigate("Home", {})}>
                 Go to Home
             </Button> */}
